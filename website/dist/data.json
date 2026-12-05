@@ -1,0 +1,518 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With the build step's threshold raised to 2 and one honest second functionary, 6 of 6 cases in Table 1 rows 3 and 4 were detected.",
+   "display_values": [
+    "2",
+    "6",
+    "6",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "At threshold 1, with the same layout, rules, payloads and attacker actions, 0 of the 6 matching cases were detected.",
+   "display_values": [
+    "1",
+    "0",
+    "6"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Each of the 6 threshold-2 detections raised ThresholdVerificationError.",
+   "display_values": [
+    "6",
+    "2"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "An exact two-sided sign test on the 6 discordant pairs gives p = 0.031.",
+   "display_values": [
+    "6",
+    "0.031"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "All 10 of 10 cells (5 rows x 2 arms, 3 payloads each) came out as predicted in the sealed protocol.",
+   "display_values": [
+    "10",
+    "10",
+    "5",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Fake-check (row 2) was detected in 0 of 3 cases in both arms, because in 3.1.0 the threshold check compares materials and products only, not byproducts.",
+   "display_values": [
+    "2",
+    "0",
+    "3",
+    "3.1.0"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Row 1 was detected in 3 of 3 cases in both arms, and row 5 (compromised layout key) in 0 of 3 in both arms.",
+   "display_values": [
+    "1",
+    "3",
+    "5",
+    "0"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On the 4 Section 5.1 attack classes, 5 of 5 attack cases were detected and the clean chain was accepted.",
+   "display_values": [
+    "4",
+    "5.1",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator passed 15 of 15 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "15",
+    "15",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun gave the same detected flag and exception class for 30 of 30 extension cases and 6 of 6 baseline cases.",
+   "display_values": [
+    "30",
+    "30",
+    "6",
+    "6"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The evidence covers in-toto 3.1.0, one rule set and a toy 3-step chain; other versions, real build tools and the Table 3 incidents are untested.",
+   "display_values": [
+    "3.1.0",
+    "3",
+    "3"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Inspection coverage, a rule-order audit and Table 3 sensitivity are proposed and unrun.",
+   "display_values": [
+    "3"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "row1_under_threshold|t1|byte",
+   "row": "row1_under_threshold",
+   "arm": "t1",
+   "payload": "byte",
+   "predicted": true,
+   "detected": true,
+   "exception": "LinkNotFoundError",
+   "rerun_same": true
+  },
+  {
+   "id": "row1_under_threshold|t1|append",
+   "row": "row1_under_threshold",
+   "arm": "t1",
+   "payload": "append",
+   "predicted": true,
+   "detected": true,
+   "exception": "LinkNotFoundError",
+   "rerun_same": true
+  },
+  {
+   "id": "row1_under_threshold|t1|empty",
+   "row": "row1_under_threshold",
+   "arm": "t1",
+   "payload": "empty",
+   "predicted": true,
+   "detected": true,
+   "exception": "LinkNotFoundError",
+   "rerun_same": true
+  },
+  {
+   "id": "row1_under_threshold|t2|byte",
+   "row": "row1_under_threshold",
+   "arm": "t2",
+   "payload": "byte",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row1_under_threshold|t2|append",
+   "row": "row1_under_threshold",
+   "arm": "t2",
+   "payload": "append",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row1_under_threshold|t2|empty",
+   "row": "row1_under_threshold",
+   "arm": "t2",
+   "payload": "empty",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row2_fake_check|t1|byte",
+   "row": "row2_fake_check",
+   "arm": "t1",
+   "payload": "byte",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row2_fake_check|t1|append",
+   "row": "row2_fake_check",
+   "arm": "t1",
+   "payload": "append",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row2_fake_check|t1|empty",
+   "row": "row2_fake_check",
+   "arm": "t1",
+   "payload": "empty",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row2_fake_check|t2|byte",
+   "row": "row2_fake_check",
+   "arm": "t2",
+   "payload": "byte",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row2_fake_check|t2|append",
+   "row": "row2_fake_check",
+   "arm": "t2",
+   "payload": "append",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row2_fake_check|t2|empty",
+   "row": "row2_fake_check",
+   "arm": "t2",
+   "payload": "empty",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row3_unintended_retention|t1|byte",
+   "row": "row3_unintended_retention",
+   "arm": "t1",
+   "payload": "byte",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row3_unintended_retention|t1|append",
+   "row": "row3_unintended_retention",
+   "arm": "t1",
+   "payload": "append",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row3_unintended_retention|t1|empty",
+   "row": "row3_unintended_retention",
+   "arm": "t1",
+   "payload": "empty",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row3_unintended_retention|t2|byte",
+   "row": "row3_unintended_retention",
+   "arm": "t2",
+   "payload": "byte",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row3_unintended_retention|t2|append",
+   "row": "row3_unintended_retention",
+   "arm": "t2",
+   "payload": "append",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row3_unintended_retention|t2|empty",
+   "row": "row3_unintended_retention",
+   "arm": "t2",
+   "payload": "empty",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row4_product_modification|t1|byte",
+   "row": "row4_product_modification",
+   "arm": "t1",
+   "payload": "byte",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row4_product_modification|t1|append",
+   "row": "row4_product_modification",
+   "arm": "t1",
+   "payload": "append",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row4_product_modification|t1|empty",
+   "row": "row4_product_modification",
+   "arm": "t1",
+   "payload": "empty",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row4_product_modification|t2|byte",
+   "row": "row4_product_modification",
+   "arm": "t2",
+   "payload": "byte",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row4_product_modification|t2|append",
+   "row": "row4_product_modification",
+   "arm": "t2",
+   "payload": "append",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row4_product_modification|t2|empty",
+   "row": "row4_product_modification",
+   "arm": "t2",
+   "payload": "empty",
+   "predicted": true,
+   "detected": true,
+   "exception": "ThresholdVerificationError",
+   "rerun_same": true
+  },
+  {
+   "id": "row5_layout_key|t1|byte",
+   "row": "row5_layout_key",
+   "arm": "t1",
+   "payload": "byte",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row5_layout_key|t1|append",
+   "row": "row5_layout_key",
+   "arm": "t1",
+   "payload": "append",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row5_layout_key|t1|empty",
+   "row": "row5_layout_key",
+   "arm": "t1",
+   "payload": "empty",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row5_layout_key|t2|byte",
+   "row": "row5_layout_key",
+   "arm": "t2",
+   "payload": "byte",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row5_layout_key|t2|append",
+   "row": "row5_layout_key",
+   "arm": "t2",
+   "payload": "append",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "id": "row5_layout_key|t2|empty",
+   "row": "row5_layout_key",
+   "arm": "t2",
+   "payload": "empty",
+   "predicted": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  }
+ ],
+ "baseline": [
+  {
+   "case": "clean",
+   "expected_detected": false,
+   "detected": false,
+   "exception": null,
+   "rerun_same": true
+  },
+  {
+   "case": "interposition",
+   "expected_detected": true,
+   "detected": true,
+   "exception": "RuleVerificationError",
+   "rerun_same": true
+  },
+  {
+   "case": "counterfeit",
+   "expected_detected": true,
+   "detected": true,
+   "exception": "RuleVerificationError",
+   "rerun_same": true
+  },
+  {
+   "case": "missing_step",
+   "expected_detected": true,
+   "detected": true,
+   "exception": "LinkNotFoundError",
+   "rerun_same": true
+  },
+  {
+   "case": "reordered",
+   "expected_detected": true,
+   "detected": true,
+   "exception": "RuleVerificationError",
+   "rerun_same": true
+  },
+  {
+   "case": "unauthorized_signer",
+   "expected_detected": true,
+   "detected": true,
+   "exception": "LinkNotFoundError",
+   "rerun_same": true
+  }
+ ],
+ "cells": {
+  "row1_under_threshold|t1": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true
+  },
+  "row1_under_threshold|t2": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true
+  },
+  "row2_fake_check|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false
+  },
+  "row2_fake_check|t2": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false
+  },
+  "row3_unintended_retention|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false
+  },
+  "row3_unintended_retention|t2": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true
+  },
+  "row4_product_modification|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false
+  },
+  "row4_product_modification|t2": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true
+  },
+  "row5_layout_key|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false
+  },
+  "row5_layout_key|t2": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false
+  }
+ },
+ "data_sha256": "25a4ce7ffa33b99678e3ddb5969fa3cd9d93a430dd2d3384ac68c51012948ae7"
+}

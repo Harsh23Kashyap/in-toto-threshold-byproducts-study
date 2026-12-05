@@ -1,0 +1,84 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort size is 30",
+   "ok": true,
+   "detail": "30 rows"
+  },
+  {
+   "name": "no duplicate cases",
+   "ok": true,
+   "detail": "30 unique of 30"
+  },
+  {
+   "name": "membership equals 5 rows x 2 arms x 3 payloads",
+   "ok": true,
+   "detail": "missing [], extra []"
+  },
+  {
+   "name": "order is row, arm, payload as listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "predicted field equals PROTOCOL.md hypothesis",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "detected is true exactly when an exception class is kept",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "summary cells equal recomputed cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary primary count equals recomputed",
+   "ok": true,
+   "detail": "summary 6, recomputed 6"
+  },
+  {
+   "name": "summary primary denominator equals recomputed",
+   "ok": true,
+   "detail": "summary 6, recomputed 6"
+  },
+  {
+   "name": "summary mechanism count equals recomputed",
+   "ok": true,
+   "detail": "summary 6, recomputed 6"
+  },
+  {
+   "name": "baseline has the 6 Section 5.1 cases",
+   "ok": true,
+   "detail": "['clean', 'interposition', 'counterfeit', 'missing_step', 'reordered', 'unauthorized_signer']"
+  },
+  {
+   "name": "baseline cases match expectation",
+   "ok": true,
+   "detail": "6 of 6"
+  },
+  {
+   "name": "baseline summary counts equal recomputed",
+   "ok": true,
+   "detail": "recomputed 5 of 5 attacks detected"
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 6,
+  "primary_denominator": 6,
+  "control_t1_detected_rows3_4": 0,
+  "control_denominator": 6,
+  "mechanism_threshold_error": 6,
+  "discordant_pairs_t2_only": 6,
+  "discordant_pairs_t1_only": 0,
+  "sign_test_p_two_sided": 0.03125,
+  "cells_as_predicted": 10,
+  "cells_total": 10,
+  "baseline_attacks_detected": 5,
+  "baseline_attacks_total": 5
+ }
+}

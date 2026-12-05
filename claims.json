@@ -1,0 +1,181 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With the build step's threshold raised to 2 and one honest second functionary, 6 of 6 cases in Table 1 rows 3 and 4 were detected.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary_t2_detected_rows3_4",
+    "results/extension/summary.json#/primary_t2_total_rows3_4"
+   ],
+   "display_values": [
+    "2",
+    "6",
+    "6",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "At threshold 1, with the same layout, rules, payloads and attacker actions, 0 of the 6 matching cases were detected.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/control_t1_detected_rows3_4",
+    "results/extension-validation.json#/recomputed/control_denominator"
+   ],
+   "display_values": [
+    "1",
+    "0",
+    "6"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Each of the 6 threshold-2 detections raised ThresholdVerificationError.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/mechanism_threshold_error_rows3_4"
+   ],
+   "display_values": [
+    "6",
+    "2"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "An exact two-sided sign test on the 6 discordant pairs gives p = 0.031.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/sign_test_p_two_sided",
+    "results/extension-validation.json#/recomputed/discordant_pairs_t2_only"
+   ],
+   "display_values": [
+    "6",
+    "0.031"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "All 10 of 10 cells (5 rows x 2 arms, 3 payloads each) came out as predicted in the sealed protocol.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/cells_as_predicted",
+    "results/extension-validation.json#/recomputed/cells_total",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "10",
+    "10",
+    "5",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Fake-check (row 2) was detected in 0 of 3 cases in both arms, because in 3.1.0 the threshold check compares materials and products only, not byproducts.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/cells/row2_fake_check|t1",
+    "results/extension/summary.json#/cells/row2_fake_check|t2",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "2",
+    "0",
+    "3",
+    "3.1.0"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Row 1 was detected in 3 of 3 cases in both arms, and row 5 (compromised layout key) in 0 of 3 in both arms.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/cells/row1_under_threshold|t1",
+    "results/extension/summary.json#/cells/row1_under_threshold|t2",
+    "results/extension/summary.json#/cells/row5_layout_key|t1",
+    "results/extension/summary.json#/cells/row5_layout_key|t2"
+   ],
+   "display_values": [
+    "1",
+    "3",
+    "5",
+    "0"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On the 4 Section 5.1 attack classes, 5 of 5 attack cases were detected and the clean chain was accepted.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/summary.json#/attacks_detected",
+    "results/baseline/summary.json#/attacks_total",
+    "results/baseline/summary.json#/clean_rejected"
+   ],
+   "display_values": [
+    "4",
+    "5.1",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator passed 15 of 15 checks and rejected 8 of 8 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "15",
+    "15",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun gave the same detected flag and exception class for 30 of 30 extension cases and 6 of 6 baseline cases.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/extension_cases_identical",
+    "results/rerun.json#/baseline_cases_identical",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "30",
+    "30",
+    "6",
+    "6"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The evidence covers in-toto 3.1.0, one rule set and a toy 3-step chain; other versions, real build tools and the Table 3 incidents are untested.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "environment/uv.lock"
+   ],
+   "display_values": [
+    "3.1.0",
+    "3",
+    "3"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Inspection coverage, a rule-order audit and Table 3 sensitivity are proposed and unrun.",
+   "label": "unrun",
+   "evidence": [
+    "IDEAS.md"
+   ],
+   "display_values": [
+    "3"
+   ]
+  }
+ ]
+}

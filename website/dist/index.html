@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does a step threshold stop the in-toto Table 1 attacks?</title>
+  <meta name="description" content="An independent local study of in-toto 3.1.0: which key-compromise attacks from Table 1 a build-step threshold of 2 detects, with every case open for inspection.">
+  <script type="module" crossorigin src="/in-toto-threshold-byproducts-study/assets/main-CFI4huc7.js"></script>
+  <link rel="stylesheet" crossorigin href="/in-toto-threshold-byproducts-study/assets/main-DsXnYG-O.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of in-toto (USENIX Security 2019)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">If an attacker holds the build step's key, does requiring a second signer on that step catch the attack?</h1>
+          <p class="paper-line"><span class="tag">The paper</span> in-toto signs every step of a software supply chain and checks the chain against a layout at install time. Its Table 1 lists what an attacker with one step key can still do, and it names a higher step threshold as the fix without running it.</p>
+          <p class="finding"><span class="tag">Our finding, threshold 2</span> With a second, honest signer on the build step, in_toto_verify detected <strong>6 of 6</strong> cases from Table 1 rows 3 and 4.</p>
+          <p class="control"><span class="tag">Control, threshold 1</span> The same attacks with one signer: <strong>0 of 6</strong> detected.</p>
+          <p class="caveat">Fake-check (row 2) was still missed at threshold 2, because in in-toto 3.1.0 the threshold check compares materials and products, not byproducts.</p>
+          <p class="actions"><a class="button primary" href="#bench" id="open-saved">Open this case in the bench</a></p>
+        </div>
+        <figure class="saved" aria-labelledby="saved-caption">
+          <div id="saved-chain"></div>
+          <figcaption id="saved-caption">Saved case: Table 1 row 4 (product modification), payload "one operator changed", threshold 2.</figcaption>
+        </figure>
+      </section>
+
+      <section class="halves" aria-label="The paper and our work">
+        <article class="half paper" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: in-toto as designed</h2>
+          <h3>What it set out to do</h3>
+          <p>Torres-Arias, Afzali, Kuppusamy, Curtmola and Cappos describe in-toto, a framework where the project owner signs a layout naming each step, who may perform it and which files it may touch. Each functionary signs a link recording the files it used and produced. The client verifies all of it before installing.</p>
+          <h3>Its method, in plain terms</h3>
+          <p>The security analysis is argued from the design, not run as attacks. Section 5.1 reasons that, with no key stolen, verification rejects interposition, counterfeit products, missing or reordered steps and unlisted signers. Table 1 covers stolen keys: the damage depends on which key and on the artifact rules, and a threshold of more than one signer per step is offered as the mitigation.</p>
+        </article>
+        <article class="half ours" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our work: a local chain on in-toto 3.1.0</h2>
+          <h3>Reproduction: Section 5.1 attacks, no key stolen, threshold 1</h3>
+          <p>We built a chain after the paper's Figure 1 (tag, build, package, client inspection) with throwaway keys and ran the unmodified verifier. On the 4 Section 5.1 attack classes, 5 of 5 attack cases were detected and the clean chain was accepted. The paper gives an ordering, not a number, so this matches it exactly.</p>
+          <div id="baseline-table"></div>
+          <h3>Extension: build-step threshold 2 against threshold 1</h3>
+          <p>We built the 5 Table 1 rows, ran each with 3 payloads at threshold 1 and at threshold 2: 30 cases. All 10 of 10 cells came out as the sealed protocol predicted. Rows 3 and 4 flipped from missed to detected; each of the 6 detections raised ThresholdVerificationError. An exact two-sided sign test on the 6 discordant pairs gives p = 0.031.</p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Case bench: one Table 1 case at both thresholds</h2>
+        <p class="bench-intro">Pick a row and a payload. The drawing and the evidence sheet show the arm you choose; the compare panel shows both arms of the same case. Export writes the pair with its provenance.</p>
+        <div class="bench-grid">
+          <div class="controls">
+            <fieldset>
+              <legend>Table 1 row</legend>
+              <div id="row-list" class="radio-list"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Payload</legend>
+              <div id="payload-list" class="radio-list"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Build-step threshold</legend>
+              <div class="arm-switch">
+                <button type="button" data-arm="t1" aria-pressed="false">Threshold 1</button>
+                <button type="button" data-arm="t2" aria-pressed="true">Threshold 2</button>
+              </div>
+            </fieldset>
+          </div>
+          <div class="inspect">
+            <div id="bench-chain"></div>
+            <div class="walk">
+              <button type="button" id="play">Walk through the checks</button>
+              <button type="button" id="pause">Pause</button>
+              <span id="playstate" aria-live="polite">ready</span>
+              <p id="walk-caption"></p>
+            </div>
+            <h3>Evidence sheet</h3>
+            <dl id="evidence" class="pair-list sheet"></dl>
+            <h3>Compare: same row and payload, both thresholds</h3>
+            <div id="compare" class="stack-grid compare"></div>
+            <p class="actions"><button type="button" id="export" class="primary">Export this pair (JSON)</button></p>
+            <p class="small">The export carries the package version, a hash of the data file and the claim ids. website/tools/check_export.py accepts it only if every field matches the shipped data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Detection per Table 1 row at threshold 1 and threshold 2</h2>
+        <p>Each square is one payload; a filled square means in_toto_verify raised and the case counts as detected. 3 payloads per cell, 10 cells, 30 cases.</p>
+        <div class="scroll-region" role="region" aria-label="Detection chart" tabindex="0">
+          <table id="cell-chart"></table>
+        </div>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Application: what the bench reads</summary>
+          <p>The bench reads data.json, which build/project_data.py writes only after the validation record passes and every input hash matches. Each case keeps the row, threshold, payload, the predicted outcome, the detected flag and the exception class, plus whether the clean rerun gave the same flag and class.</p>
+        </details>
+        <details>
+          <summary>Extension: how each row was built</summary>
+          <ul>
+            <li>Row 1, fewer keys than the threshold: at threshold 1 the attacker signs build with an unlisted key; at threshold 2 it holds 1 of the 2 build keys.</li>
+            <li>Row 2, fake-check: an added test step; the attacker's link claims a passing return value while the honest link records a failing one.</li>
+            <li>Row 3, unintended retention: the attacker keeps a file the build rules say to delete, and it reaches the tarball.</li>
+            <li>Row 4, product modification: the attacker signs a build link whose product is the payload.</li>
+            <li>Row 5, compromised layout key: the attacker re-signs a new layout that lists its own build key.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Reproduction: what matched and what differs from the paper</summary>
+          <p>The chain follows Figure 1 but uses a toy Python source file, no version control and no real build tool. Links are written with the in-toto Link and Metablock classes and hashed with its own recorder. No timing was recorded.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <ul>
+            <li>The evidence covers in-toto 3.1.0, one rule set and a toy 3-step chain; other versions, real build tools and the Table 3 incidents are untested.</li>
+            <li>The Table 1 rows are our construction from the paper's text. Another construction of the same row could behave differently.</li>
+            <li>The verifier is deterministic, so the 3 payloads per cell are distinct inputs, not samples. The p value describes the 6 constructed pairs, not attacks in general.</li>
+            <li>Row 2 at threshold 2 could be caught by an inspection or a rule that hashes the test output as a product. We did not test either.</li>
+            <li>This narrows a mitigation the paper proposes without testing. It does not contradict any measured result in the paper.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence: every claim on this page</summary>
+          <ol id="claim-list" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Torres-Arias, Afzali, Kuppusamy, Curtmola and Cappos, "in-toto: Providing farm-to-table guarantees for bits and bytes", USENIX Security 2019, <a href="https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias">USENIX page</a>.</li>
+            <li>Verifier: in-toto 3.1.0 from PyPI, Apache-2.0, <a href="https://github.com/in-toto/in-toto">source repository</a>.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+            <li>All attack data is synthetic and was generated on one laptop.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "in-toto: Providing farm-to-table guarantees for bits and bytes"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/in-toto-threshold-byproducts-study">Source and supplied research evidence</a></p></body>
+</html>

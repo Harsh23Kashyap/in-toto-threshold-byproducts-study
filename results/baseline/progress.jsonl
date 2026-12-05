@@ -1,0 +1,6 @@
+{"case": "clean", "expected_detected": false, "detected": false, "exception": null, "match": true}
+{"case": "interposition", "expected_detected": true, "detected": true, "exception": "RuleVerificationError", "match": true}
+{"case": "counterfeit", "expected_detected": true, "detected": true, "exception": "RuleVerificationError", "match": true}
+{"case": "missing_step", "expected_detected": true, "detected": true, "exception": "LinkNotFoundError", "match": true}
+{"case": "reordered", "expected_detected": true, "detected": true, "exception": "RuleVerificationError", "match": true}
+{"case": "unauthorized_signer", "expected_detected": true, "detected": true, "exception": "LinkNotFoundError", "match": true}

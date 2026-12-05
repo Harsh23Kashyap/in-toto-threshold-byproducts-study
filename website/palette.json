@@ -1,0 +1,18 @@
+{
+ "pairs": [
+  {"name": "light body text", "fg": "#1d1c24", "bg": "#f7f5ef", "kind": "text"},
+  {"name": "light muted text", "fg": "#555160", "bg": "#f7f5ef", "kind": "text"},
+  {"name": "light accent text", "fg": "#0c007f", "bg": "#f7f5ef", "kind": "text"},
+  {"name": "light panel text", "fg": "#1d1c24", "bg": "#ffffff", "kind": "text"},
+  {"name": "light accent on panel", "fg": "#0c007f", "bg": "#ffffff", "kind": "text"},
+  {"name": "light pressed button text", "fg": "#ffffff", "bg": "#0c007f", "kind": "text"},
+  {"name": "light rule line", "fg": "#8c877a", "bg": "#f7f5ef", "kind": "ui"},
+  {"name": "dark body text", "fg": "#ecebf2", "bg": "#16151c", "kind": "text"},
+  {"name": "dark muted text", "fg": "#b9b6c4", "bg": "#16151c", "kind": "text"},
+  {"name": "dark accent text", "fg": "#b3adff", "bg": "#16151c", "kind": "text"},
+  {"name": "dark panel text", "fg": "#ecebf2", "bg": "#211f29", "kind": "text"},
+  {"name": "dark accent on panel", "fg": "#b3adff", "bg": "#211f29", "kind": "text"},
+  {"name": "dark pressed button text", "fg": "#16151c", "bg": "#b3adff", "kind": "text"},
+  {"name": "dark rule line", "fg": "#77737f", "bg": "#16151c", "kind": "ui"}
+ ]
+}

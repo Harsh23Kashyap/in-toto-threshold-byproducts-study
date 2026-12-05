@@ -1,0 +1,8 @@
+[project]
+name = "intoto-attack-matrix"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["in-toto==3.1.0", "pytest==8.3.4"]
+
+[tool.uv]
+package = false

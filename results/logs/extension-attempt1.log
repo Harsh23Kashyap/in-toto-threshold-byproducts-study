@@ -1,0 +1,70 @@
+
+{
+ "cells": {
+  "row1_under_threshold|t1": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true,
+   "status": "as predicted"
+  },
+  "row1_under_threshold|t2": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true,
+   "status": "as predicted"
+  },
+  "row2_fake_check|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false,
+   "status": "as predicted"
+  },
+  "row2_fake_check|t2": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false,
+   "status": "as predicted"
+  },
+  "row3_unintended_retention|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false,
+   "status": "as predicted"
+  },
+  "row3_unintended_retention|t2": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true,
+   "status": "as predicted"
+  },
+  "row4_product_modification|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false,
+   "status": "as predicted"
+  },
+  "row4_product_modification|t2": {
+   "detected": 3,
+   "n": 3,
+   "predicted": true,
+   "status": "as predicted"
+  },
+  "row5_layout_key|t1": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false,
+   "status": "as predicted"
+  },
+  "row5_layout_key|t2": {
+   "detected": 0,
+   "n": 3,
+   "predicted": false,
+   "status": "as predicted"
+  }
+ },
+ "primary_t2_detected_rows3_4": 6,
+ "primary_t2_total_rows3_4": 6,
+ "mechanism_threshold_error_rows3_4": 6
+}
+
+RC 0 SEC 4.19

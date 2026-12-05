@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study057-bench"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "saved case at threshold 2 is detected", "actions": [], "expect": [{"text": ["#result", "Detected: ThresholdVerificationError"]}]},
+    {"name": "switch to threshold 1", "actions": [{"click": "[data-arm=t1]"}], "expect": [{"text": ["#result", "Missed"]}, {"text": ["#compare-note", "changed the outcome"]}]},
+    {"name": "choose fake-check row", "actions": [{"click": "[data-row=row2_fake_check]"}, {"click": "[data-arm=t2]"}], "expect": [{"text": ["#result", "Missed"]}, {"text": ["#compare-note", "same outcome"]}]},
+    {"name": "choose empty payload", "actions": [{"click": "[data-row=row1_under_threshold]"}, {"click": "[data-payload=empty]"}], "expect": [{"text": ["#result", "Detected: ThresholdVerificationError"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"visible": "details[open] li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": ".walk-all"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file} website/dist/data.json"},
+  "minTabStops": 8
+}

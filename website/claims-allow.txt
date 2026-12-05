@@ -1,0 +1,5 @@
+# Structural numbers that are not results
+# 2019: publication year of the paper in its citation
+2019
+# 4.0: version of the CC BY license named in the sources list
+4.0
