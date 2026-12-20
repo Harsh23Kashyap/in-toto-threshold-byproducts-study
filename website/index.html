@@ -22,7 +22,8 @@
     <div id="app" hidden>
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
-          <h1 id="question">If an attacker holds the build step's key, does requiring a second signer on that step catch the attack?</h1>
+          <h1 id="question">A second signer for compromised builds</h1>
+<details class="study-question"><summary>Read the full question</summary><p>If an attacker holds the build step's key, does requiring a second signer on that step catch the attack?</p></details>
           <p class="paper-line"><span class="tag">The paper</span> in-toto signs every step of a software supply chain and checks the chain against a layout at install time. Its Table 1 lists what an attacker with one step key can still do, and it names a higher step threshold as the fix without running it.</p>
           <p class="finding"><span class="tag">Our finding, threshold 2</span> With a second, honest signer on the build step, in_toto_verify detected <strong>6 of 6</strong> cases from Table 1 rows 3 and 4.</p>
           <p class="control"><span class="tag">Control, threshold 1</span> The same attacks with one signer: <strong>0 of 6</strong> detected.</p>
