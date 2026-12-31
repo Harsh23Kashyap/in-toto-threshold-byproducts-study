@@ -16,13 +16,25 @@
   }
 }
 </style>
+<style>
+@media (max-width: 480px) {
+  .bench-grid{grid-template-columns:minmax(0,1fr);}
+  .bench-grid>*, .walk, #walk-caption, #walk-all {min-width:0;max-width:100%; overflow-wrap:anywhere; white-space:normal;}
+  .walk{overflow-wrap:anywhere;}
+  #walk-all{padding-inline-start:1.3rem;}.bench {min-inline-size:0;width:auto;max-inline-size:100%;overflow-x:clip;}
+  .bench-grid {min-width:0;max-width:100%;}
+  .inspect {width:auto;min-width:0;}
+  .walk li {min-width:0;}
+  .lead h1 {overflow-wrap:anywhere;text-wrap:wrap;hyphens:auto;}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <p class="kicker">Independent study of in-toto (USENIX Security 2019)</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
       <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
@@ -64,7 +76,7 @@
       </section>
 
       <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
-        <h2 id="bench-h">Case bench: one Table 1 case at both thresholds</h2>
+        <h2 id="bench-h">Compare the saved verification outcomes at both signing thresholds</h2>
         <p class="bench-intro">Pick a row and a payload. The drawing and the evidence sheet show the arm you choose; the compare panel shows both arms of the same case. Export writes the pair with its provenance.</p>
         <div class="bench-grid">
           <div class="controls">
